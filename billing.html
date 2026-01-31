@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Bill | Shiv Furniture</title>
+    <style>
+        :root {
+            --primary-brown: #914F1E;
+            --secondary-tan: #DEAC80;
+            --bg-cream: #F7DCB9;
+            --white: #ffffff;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 800px;
+        }
+
+        .main-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin-bottom: 30px; 
+            border-bottom: 1px solid var(--bg-cream); 
+            padding-bottom: 15px; 
+        }
+
+        header img { 
+            width: 60px; 
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px; 
+        }
+
+        header h1 { 
+            color: var(--primary-brown); 
+            font-size: 1.8rem; 
+            margin: 0;
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-bottom: 30px; 
+        }
+
+        th { 
+            text-align: left; 
+            color: var(--primary-brown); 
+            padding: 15px; 
+            border-bottom: 2px solid var(--secondary-tan); 
+            font-weight: 600;
+        }
+
+        td { 
+            padding: 15px; 
+            border-bottom: 1px solid #f0f0f0; 
+            color: #444;
+        }
+
+        input[type="number"] { 
+            width: 70px; 
+            padding: 8px; 
+            border: 1px solid var(--secondary-tan); 
+            border-radius: 6px;
+            outline: none;
+            text-align: center;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary-brown);
+            box-shadow: 0 0 5px rgba(145, 79, 30, 0.2);
+        }
+
+        .total-section {
+            text-align: right;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+        }
+
+        .total-section h2 {
+            margin: 0;
+            color: var(--primary-brown);
+            font-size: 1.5rem;
+        }
+
+        .btn-pay {
+            background-color: var(--primary-brown);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-pay:hover { 
+            background-color: #723e18;
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px rgba(145, 79, 30, 0.3); 
+        }
+
+        .btn-pay:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-container">
+    <div class="main-card">
+        <header>
+            <img src="Logo.jpg" alt="Shiv Furniture">
+            <h1>Shiv Furniture Billing</h1>
+        </header>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Item</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Solid Wood Table</td>
+                    <td>₹15,000</td>
+                    <td><input type="number" id="item1" value="0" min="0" oninput="updateTotal()"></td>
+                    <td>₹<span id="sub1">0</span></td>
+                </tr>
+                <tr>
+                    <td>Premium Office Chair</td>
+                    <td>₹7,500</td>
+                    <td><input type="number" id="item2" value="0" min="0" oninput="updateTotal()"></td>
+                    <td>₹<span id="sub2">0</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-section">
+            <h2>Grand Total: ₹<span id="total-val">0</span></h2>
+        </div>
+
+        <button id="pay-button" class="btn-pay" onclick="payWithPhonePe()">
+            Proceed to Secure Payment
+        </button>
+    </div>
+</div>
+
+<script>
+    const PRICE_TABLE = 15000;
+    const PRICE_CHAIR = 7500;
+
+    function updateTotal() {
+        const qty1 = parseInt(document.getElementById('item1').value) || 0;
+        const qty2 = parseInt(document.getElementById('item2').value) || 0;
+
+        const sub1 = qty1 * PRICE_TABLE;
+        const sub2 = qty2 * PRICE_CHAIR;
+        const total = sub1 + sub2;
+
+        document.getElementById('sub1').innerText = sub1.toLocaleString();
+        document.getElementById('sub2').innerText = sub2.toLocaleString();
+        document.getElementById('total-val').innerText = total.toLocaleString();
+    }
+
+    async function payWithPhonePe() {
+        const qty1 = parseInt(document.getElementById('item1').value) || 0;
+        const qty2 = parseInt(document.getElementById('item2').value) || 0;
+        const totalAmount = (qty1 * PRICE_TABLE) + (qty2 * PRICE_CHAIR);
+        
+        const payBtn = document.getElementById('pay-button');
+
+        if(totalAmount <= 0) { 
+            alert("Your cart is empty. Please add items to proceed."); 
+            return; 
+        }
+
+        // Visual feedback
+        payBtn.disabled = true;
+        payBtn.innerText = "Connecting to PhonePe...";
+
+        try {
+            const response = await fetch('/create-phonepe-order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ amount: totalAmount })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.payment_url) {
+                // Redirect user to the PhonePe payment gateway
+                window.location.href = data.payment_url;
+            } else {
+                // Specific error from server
+                console.error("Server Response:", data);
+                alert("Payment Error: " + (data.error || "Failed to get payment link. Check your CMD console."));
+                resetButton(payBtn);
+            }
+        } catch (error) {
+            console.error("Network Error:", error);
+            alert("Connection error. Make sure your Python server is running!");
+            resetButton(payBtn);
+        }
+    }
+
+    function resetButton(btn) {
+        btn.disabled = false;
+        btn.innerText = "Proceed to Secure Payment";
+    }
+</script>
+
+</body>
+</html>

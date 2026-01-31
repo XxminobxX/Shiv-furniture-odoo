@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Master | Shiv Furniture</title>
+    <style>
+        :root {
+            --primary-brown: #914F1E;
+            --secondary-tan: #DEAC80;
+            --bg-cream: #F7DCB9;
+            --accent-green: #B5C18E;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Full Screen Glassmorphism Container */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            padding: 15px;
+            width: 100%;
+            height: 95vh; /* Fills most of the screen height */
+            display: flex;
+        }
+
+        /* Central White Card - Full Size */
+        .main-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .main-card:hover {
+            transform: scale(1.002);
+            box-shadow: 0 15px 40px rgba(145, 79, 30, 0.1);
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--bg-cream);
+            padding-bottom: 15px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .brand-logo h1 {
+            font-size: 1.4rem;
+            color: var(--primary-brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Top Right Buttons */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1px solid var(--secondary-tan);
+            background: var(--white);
+            color: var(--primary-brown);
+        }
+
+        .btn-action.active {
+            background: var(--primary-brown);
+            color: var(--white);
+            border-color: var(--primary-brown);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(145, 79, 30, 0.2);
+        }
+
+        /* Table Styling - Light Theme */
+        .table-wrapper {
+            flex-grow: 1;
+            overflow-y: auto;
+            border: 1px solid var(--secondary-tan);
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background: #fdf8f3;
+            z-index: 10;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px;
+            color: var(--primary-brown);
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--secondary-tan);
+        }
+
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--bg-cream);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: #fdfbf8;
+        }
+
+        /* Avatar Box */
+        .avatar-container {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-cream);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Custom Checkbox */
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-brown);
+            cursor: pointer;
+        }
+
+        /* Status Text */
+        .contact-name {
+            font-weight: 600;
+            color: var(--primary-brown);
+        }
+
+        .contact-email {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; align-items: flex-start; }
+            .header-actions { width: 100%; }
+            .btn-action { flex: 1; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <div class="main-card">
+            
+            <header>
+                <div class="brand-logo">
+                    <img src="Logo.jpg" alt="Logo">
+                    <h1>Shiv Furniture | Contact Master</h1>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-action active">New</button>
+                    <button class="btn-action">Archived</button>
+                </div>
+            </header>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">Select</th>
+                            <th style="width: 100px;">Image</th>
+                            <th>Contact Name</th>
+                            <th>Email Address</th>
+                            <th>Phone Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" class="checkbox-input"></td>
+                            <td>
+                                <div class="avatar-container">
+                                    <img src="Logo.jpg" alt="Logo">
+                                </div>
+                            </td>
+                            <td><span class="contact-name">Classic Woodworks</span></td>
+                            <td><span class="contact-email">orders@classicwood.in</span></td>
+                            <td>+91 98765 43210</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="checkbox-input"></td>
+                            <td>
+                                <div class="avatar-container">AP</div>
+                            </td>
+                            <td><span class="contact-name">Anjali Pathak</span></td>
+                            <td><span class="contact-email">anjali.p@example.com</span></td>
+                            <td>+91 80808 08080</td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="checkbox-input"></td>
+                            <td><div class="avatar-container">VS</div></td>
+                            <td><span class="contact-name">Vikas Sharma</span></td>
+                            <td><span class="contact-email">v.sharma@furniture.com</span></td>
+                            <td>+91 70707 07070</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

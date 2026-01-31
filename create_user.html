@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Furniture | Admin Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #914F1E;
+            --secondary-tan: #DEAC80;
+            --bg-cream: #F7DCB9;
+            --accent-green: #B5C18E;
+            --white: #ffffff;
+            --error-red: #d32f2f;
+            --text-muted: #6b6b6b;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .glass-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 900px;
+            transition: var(--transition);
+        }
+
+        .glass-container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 40px rgba(145, 79, 30, 0.1);
+        }
+
+        .card {
+            background: var(--white);
+            width: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(145, 79, 30, 0.15);
+            transition: var(--transition);
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .logo-img {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .brand-name {
+            color: var(--primary-brown);
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 { color: var(--primary-brown); margin-bottom: 25px; font-size: 1.8rem; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group { display: flex; flex-direction: column; position: relative; }
+        label { font-size: 0.85rem; font-weight: 700; color: var(--primary-brown); margin-bottom: 6px; }
+
+        input, select {
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        input:hover, select:hover { border-color: var(--secondary-tan); background: #fff; }
+        input:focus, select:focus { 
+            border-color: var(--accent-green); 
+            outline: none; 
+            box-shadow: 0 0 0 4px rgba(181, 193, 142, 0.2);
+        }
+
+        .pass-wrapper { position: relative; }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--primary-brown);
+            opacity: 0.6;
+        }
+
+        .checklist {
+            grid-column: span 2;
+            background: #fdfaf7;
+            padding: 15px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .check-item { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+        .check-item.valid { color: var(--accent-green); font-weight: bold; }
+
+        .actions {
+            grid-column: span 2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary { background: var(--primary-brown); color: white; min-width: 160px; }
+        .btn-primary:hover { background: #753d16; transform: translateY(-3px); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .btn-secondary { background: transparent; border: 2px solid var(--primary-brown); color: var(--primary-brown); }
+
+        /* Buffering Icon Animation */
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            display: none;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #status-msg {
+            grid-column: span 2;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-container">
+    <div class="card">
+        <div class="brand-section">
+            <img src="Logo.png" alt="Logo" class="logo-img">
+            <div class="brand-name">Shiv Furniture</div>
+        </div>
+
+        <h2>Create User</h2>
+
+        <form id="userForm" class="form-grid">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Login ID (6-12 chars)</label>
+                <input type="text" id="loginId" placeholder="Unique ID" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="admin@shivfurniture.com" required>
+            </div>
+            <div class="form-group">
+                <label>User Role</label>
+                <select id="role">
+                    <option value="Portal User">Portal User</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="password" required>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePass('password')"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="pass-wrapper">
+                    <input type="password" id="confirmPassword" required>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePass('confirmPassword')"></i>
+                </div>
+            </div>
+
+            <div class="checklist">
+                <div class="check-item" id="len"><i class="fa-solid fa-circle"></i> 8+ Characters</div>
+                <div class="check-item" id="upper"><i class="fa-solid fa-circle"></i> 1 Uppercase</div>
+                <div class="check-item" id="lower"><i class="fa-solid fa-circle"></i> 1 Lowercase</div>
+                <div class="check-item" id="special"><i class="fa-solid fa-circle"></i> 1 Special Character</div>
+            </div>
+
+            <div id="status-msg"></div>
+
+            <div class="actions">
+                <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+                <button type="submit" id="submitBtn" class="btn btn-primary">
+                    <span class="spinner" id="btnSpinner"></span>
+                    <span id="btnText">Create User</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDocs, collection, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyD3Z-LvV5zttNgHRAc89tBAcyocsfGyisM",
+        authDomain: "shiv-furniture-3c8d9.firebaseapp.com",
+        projectId: "shiv-furniture-3c8d9",
+        storageBucket: "shiv-furniture-3c8d9.firebasestorage.app",
+        messagingSenderId: "719275542826",
+        appId: "1:719275542826:web:17bc6d231018e1565df653",
+        measurementId: "G-17KRPRTTSN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.togglePass = (id) => {
+        const input = document.getElementById(id);
+        const icon = input.nextElementSibling;
+        input.type = input.type === "password" ? "text" : "password";
+        icon.classList.toggle("fa-eye-slash");
+    };
+
+    const passInput = document.getElementById('password');
+    const requirements = { len: /.{8,}/, upper: /[A-Z]/, lower: /[a-z]/, special: /[@$!%*?&]/ };
+
+    passInput.addEventListener('input', () => {
+        const val = passInput.value;
+        Object.keys(requirements).forEach(key => {
+            const isValid = requirements[key].test(val);
+            document.getElementById(key).classList.toggle('valid', isValid);
+        });
+    });
+
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('status-msg');
+        const submitBtn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('btnSpinner');
+        const btnText = document.getElementById('btnText');
+        const loginId = document.getElementById('loginId').value.trim();
+        const email = document.getElementById('email').value;
+        const name = document.getElementById('name').value;
+        const role = document.getElementById('role').value;
+
+        // 1. Client-side Validation
+        if (loginId.length < 6 || loginId.length > 12 || /\s/.test(loginId)) {
+            showError("Login ID must be 6-12 characters with no spaces.");
+            return;
+        }
+
+        const isValidPass = Object.values(requirements).every(reg => reg.test(passInput.value));
+        if(!isValidPass || passInput.value !== document.getElementById('confirmPassword').value) {
+            showError("Please check password requirements and matching.");
+            return;
+        }
+
+        // UI State: Start Processing
+        submitBtn.disabled = true;
+        spinner.style.display = "block";
+        btnText.innerText = "Working...";
+        msg.style.display = "none";
+
+        try {
+            // Uniqueness Check (Query)
+            const q = query(collection(db, "users"), where("loginId", "==", loginId));
+            const querySnapshot = await getDocs(q);
+            if (!querySnapshot.empty) throw new Error("This Login ID is already taken.");
+
+            // Create User in Firebase Auth
+            const res = await createUserWithEmailAndPassword(auth, email, passInput.value);
+            
+            // OPTIMISTIC UPDATE: Show success now, write metadata in background
+            msg.innerText = "Success! Account created for " + name;
+            msg.style.display = "block";
+            msg.style.backgroundColor = "var(--accent-green)";
+            msg.style.color = "var(--primary-brown)";
+            document.getElementById('userForm').reset();
+            
+            // Background Task: Fire and forget to Firestore
+            setDoc(doc(db, "users", res.user.uid), {
+                name: name,
+                loginId: loginId,
+                role: role,
+                status: role === 'Admin' ? 'ACTIVE' : 'PENDING',
+                createdAt: serverTimestamp()
+            }).catch(e => console.error("Background sync failed:", e));
+
+        } catch (err) {
+            showError(err.message);
+        } finally {
+            submitBtn.disabled = false;
+            spinner.style.display = "none";
+            btnText.innerText = "Create User";
+        }
+    });
+
+    function showError(text) {
+        const msg = document.getElementById('status-msg');
+        msg.innerText = text;
+        msg.style.display = "block";
+        msg.style.backgroundColor = "rgba(211, 47, 47, 0.1)";
+        msg.style.color = "var(--error-red)";
+    }
+</script>
+
+</body>
+</html>

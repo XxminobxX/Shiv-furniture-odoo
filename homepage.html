@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Furniture – Budget Accounting System</title>
+    <style>
+        :root {
+            --primary-brown: #914F1E;
+            --secondary-tan: #DEAC80;
+            --bg-cream: #F7DCB9;
+            --accent-green: #B5C18E;
+            --white: #ffffff;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--secondary-tan);
+        }
+
+        /* Logo Anchor Tag Styling */
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition-smooth);
+        }
+
+        .logo-link:hover {
+            opacity: 0.8;
+            transform: scale(1.02);
+        }
+
+        .nav-brand img {
+            height: 50px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .nav-brand span {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary-brown);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-brown);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover { color: var(--secondary-tan); }
+
+        /* Full Height Hero */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, #fff 100%);
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--primary-brown);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-brown);
+            color: white;
+            box-shadow: 0 10px 20px rgba(145, 79, 30, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(145, 79, 30, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-brown);
+            border: 2px solid var(--primary-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-tan);
+            color: var(--white);
+            border-color: var(--secondary-tan);
+            transform: translateY(-5px);
+        }
+
+        /* Content Sections */
+        section {
+            padding: 100px 8%;
+            width: 100%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--secondary-tan);
+            border-radius: 25px;
+            padding: 40px;
+            transition: var(--transition-smooth);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: var(--white);
+            box-shadow: 0 20px 40px rgba(145, 79, 30, 0.1);
+        }
+
+        /* Tech Stack */
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tech-item {
+            padding: 15px 30px;
+            background: var(--bg-cream);
+            border-radius: 12px;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+
+        /* Cleaned Footer */
+        footer {
+            background: #2d1a0a;
+            color: var(--bg-cream);
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="homepage.html" class="logo-link">
+            <div class="nav-brand">
+                <img src="Logo.jpg" alt="Shiv Furniture Logo">
+                <span>Shiv Furniture</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#flow">Workflow</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#stack">Tech Stack</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Shiv Furniture – Budget Accounting System</h1>
+            <p>Track expenses, budgets, and payments in one place with our streamlined business solution.</p>
+            <div class="hero-btns">
+                <a href="login.html" class="btn btn-primary">🔐 Admin Login</a>
+                <a href="signup.html" class="btn btn-secondary">👤 Customer Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="why">
+        <h2 class="section-title">Why this system?</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <h3>🚫 No clarity</h3>
+                <p>Stop losing money to unrecorded petty cash and miscellaneous expenses.</p>
+            </div>
+            <div class="glass-card">
+                <h3>📈 Overrun Risk</h3>
+                <p>Visual alerts when your cost centers approach their monthly limits.</p>
+            </div>
+            <div class="glass-card">
+                <h3>✍️ Manual Error</h3>
+                <p>Eliminate human error in payment status and outstanding balance tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="flow" style="background-color: #fafafa;">
+        <h2 class="section-title">The System Flow</h2>
+        
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="glass-card" style="text-align:center;">
+                <h4 style="color:var(--secondary-tan)">01</h4>
+                <p>Set Budgets</p>
+            </div>
+            <div class="glass-card" style="text-align:center;">
+                <h4 style="color:var(--secondary-tan)">02</h4>
+                <p>Record Sales</p>
+            </div>
+            <div class="glass-card" style="text-align:center;">
+                <h4 style="color:var(--secondary-tan)">03</h4>
+                <p>Track Payments</p>
+            </div>
+            <div class="glass-card" style="text-align:center;">
+                <h4 style="color:var(--secondary-tan)">04</h4>
+                <p>View Reports</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="stack" style="text-align: center;">
+        <h2 class="section-title">The Engineering Stack</h2>
+        <div class="tech-list">
+            <div class="tech-item">Frontend: HTML5 / CSS3 / JS</div>
+            <div class="tech-item">Backend: Python & Flask</div>
+            <div class="tech-item">Database: PostgreSQL</div>
+            <div class="tech-item">Charts: Chart.js</div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Shiv Furniture – Budget Accounting System</strong></p>
+        <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">© 2026 Shiv Furniture. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
